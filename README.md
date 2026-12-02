@@ -85,9 +85,9 @@ Detailed in app/database/schema.sql)
 
 ---
 
-# 7. 🤖 Google Gemini API Integration
+# 7. 🤖 LLM API Integration
 
-## 7.1 Actually LLM Model
+## 7.1 Actual LLM Model
 
 * Currently uses `gemini-2.5-flash`
 
