@@ -266,16 +266,15 @@ function DashboardPageContent() {
       {isHome ? (
         <div className="mx-auto w-full max-w-3xl">
           <div className="mb-6 flex justify-center">
-            <div className="relative h-20 w-20 overflow-hidden rounded-full border-4 border-white/50 bg-[#8a8ba8] shadow-lg">
+            <div className="relative h-20 w-20">
               <Image
                 src="/images/bamenya-ai-logo.png"
                 alt="Bamenya AI Logo"
                 fill
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           </div>
-          <h1 className="mb-8 text-center text-4xl sm:text-5xl">ASK BAMENYA</h1>
           <section className="card border-[#dce8df] bg-white">
             <div className="space-y-5">
               <div>
@@ -329,7 +328,7 @@ function DashboardPageContent() {
       {showChats ? (
         <section className="card border-[#dce8df] bg-white">
           <div className="mb-4 flex items-center justify-between gap-4">
-            <h2 className="text-3xl">Chats</h2>
+            <h2 className="text-3xl">History</h2>
             <Text size="sm" className="text-stone-700">
               {sortedConversations.length} total
             </Text>
@@ -424,7 +423,7 @@ function DashboardPageContent() {
         }}
       >
         <div className="rounded-2xl border border-[#dce8df] bg-white p-5 shadow-xl">
-          <h3 className="text-2xl text-stone-900">Delete conversation?</h3>
+          <h3 className="text-2xl text-stone-900">Delete conversation</h3>
           <Text size="base" className="mt-2 text-stone-700">
             This action cannot be undone.
           </Text>
