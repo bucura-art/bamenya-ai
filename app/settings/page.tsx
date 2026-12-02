@@ -4,17 +4,12 @@ import { useEffect, useState } from "react";
 import { Text } from "@/components/ui/Text";
 import { createSupabaseBrowserClient } from "@/lib/supabase-browser";
 import { useHeader } from "@/components/layout/HeaderContext";
-import { useRouter } from "next/navigation";
 import { useUserProfile } from "@/hooks/useUserProfile";
 
 export default function SettingsPage() {
-  const router = useRouter();
   const {
     fullName,
     setFullName,
-    isDeveloper,
-    setIsDeveloper,
-    projectCount,
     isLoading,
     error: loadError,
   } = useUserProfile();
@@ -81,46 +76,6 @@ export default function SettingsPage() {
     }
   };
 
-  const handleToggleDeveloper = async () => {
-    if (isLoading || isSaving) return;
-
-    // Safety check: Cannot disable if projects exist
-    if (isDeveloper && projectCount > 0) {
-      setFormError("Cannot disable Developer Mode while you have active projects. Please delete them first.");
-      return;
-    }
-
-    setIsSaving(true);
-    setFormError(null);
-    setMessage(null);
-
-    try {
-      const supabase = createSupabaseBrowserClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (!user) throw new Error("No user found.");
-
-      const newRole = isDeveloper ? "student" : "developer";
-
-      const { error: updateError } = await supabase
-        .from("profiles")
-        .update({ role: newRole })
-        .eq("id", user.id);
-
-      if (updateError) throw updateError;
-
-      setIsDeveloper(!isDeveloper);
-      setMessage(isDeveloper ? "Developer Mode disabled." : "Developer Mode enabled. Refreshing...");
-      router.refresh(); // Refresh to update sidebar/layout
-    } catch (err) {
-      setFormError(err instanceof Error ? err.message : "Failed to update role.");
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <section className="card border-[#dce8df] bg-white">
@@ -164,41 +119,6 @@ export default function SettingsPage() {
         </form>
       </section>
 
-      {/* Developer Mode Toggle Section 
-      <section className="card border-[#dce8df] bg-white">
-        <div className="flex items-center justify-between">
-          <div>
-            <Text size="lg" className="font-bold text-stone-900">
-              Developer Mode
-            </Text>
-            <Text size="sm" className="mt-1 text-stone-600">
-              Enable access to create and manage chatbots for your websites.
-            </Text>
-          </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={isDeveloper}
-            onClick={handleToggleDeveloper}
-            disabled={isLoading || isSaving}
-            className={`${
-              isDeveloper ? "bg-emerald-500" : "bg-stone-300"
-            } relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50`}
-          >
-            <span
-              aria-hidden="true"
-              className={`${
-                isDeveloper ? "translate-x-5" : "translate-x-0"
-              } pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out`}
-            />
-          </button>
-        </div>
-        {isDeveloper && projectCount > 0 && (
-          <div className="mt-4 rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800 border border-yellow-200">
-            <strong>Note:</strong> You have {projectCount} active project(s). You must delete them before disabling Developer Mode.
-          </div>
-        )}
-      </section>*/}
     </div>
   );
 }

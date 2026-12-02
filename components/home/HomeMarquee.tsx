@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-export default function MarqueeAnnouncement() {
+export default function HomeMarquee() {
   return (
     <div className="relative z-50 flex h-12 w-full items-center overflow-hidden bg-stone-900 text-sm font-medium text-stone-200">
       {/* Marquee Container */}

@@ -1,6 +1,6 @@
 BAMENYA AI
 
-## STARTP FOLDER STRUCTURE
+## THE FOLDER STRUCTURE
 ===================================
 
 
@@ -10,11 +10,10 @@ Tech stack:
 * **TypeScript**
 * **Supabase**
 * **Google Gemini API**
-* Scalable architecture
 
 ---
 
-# 📁 BAMENYA AI – Recommended Folder Structure
+# 📁 lOOKS LIKE THIS
 
 ```
 bamenya-ai/
@@ -104,7 +103,7 @@ bamenya-ai/
 
 ---
 
-# 🔍 What Each Folder Does
+# 🔍 Descriptions
 
 ---
 
@@ -165,7 +164,7 @@ Core logic utilities (IMPORTANT).
 * `usage.ts` → Token tracking logic
 * `utils.ts` → Generic helpers
 
-This is your brain layer.
+This is the brain layer.
 
 ---
 
@@ -238,17 +237,6 @@ Optional extra styles beyond Tailwind.
 4. Frontend never talks directly to Gemini
 5. Everything is typed
 
-This keeps it scalable.
+This keeps it manageable.
 
 ---
-
-# 🧨 Why This Structure Matters
-
-If BAMENYA AI grows:
-
-* The AI provider can be replaced without rewriting the application layers
-* You can add subscription logic
-* You can add PDF processing
-* You can move to microservices later
-
-Without rewriting everything.

@@ -31,7 +31,6 @@ function SidebarContent({
   const { createConversation, isCreating, error } = useCreateConversation();
   const currentTab = searchParams.get("tab");
   const [userName, setUserName] = useState<string | null>(null);
-  const [isDeveloper, setIsDeveloper] = useState(false);
 
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
@@ -43,14 +42,6 @@ function SidebarContent({
         if (user.user_metadata?.full_name) {
           const name = user.user_metadata.full_name.split(" ")[0];
           setUserName(name.charAt(0).toUpperCase() + name.slice(1));
-        }
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("role")
-          .eq("id", user.id)
-          .single();
-        if (profile?.role === "developer") {
-          setIsDeveloper(true);
         }
       }
     };
@@ -139,29 +130,6 @@ function SidebarContent({
             </Link>
           );
         })}
-
-        {isDeveloper && (
-          <Link
-            href="/developers"
-            onClick={handleNavClick}
-            className={cn(
-              "flex items-center justify-between rounded-xl border px-3 py-2 text-sm font-bold transition",
-              pathname.startsWith("/developers")
-                ? "border-emerald-300 bg-emerald-50 text-emerald-700"
-                : "border-transparent bg-white text-stone-600 hover:border-[#d7e1da] hover:bg-[#fbfdfc] hover:text-stone-900",
-            )}
-          >
-            <span>Projects</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              className="h-4 w-4 opacity-50"
-            >
-              <path d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4z" />
-            </svg>
-          </Link>
-        )}
 
         <button
           type="button"
